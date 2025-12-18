@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年跨年祝福语生成器</title>
+    <link rel="stylesheet" href="2026.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+        <div class="decoration">🎊</div>
+        <div class="decoration">✨</div>
+        <div class="decoration">🎇</div>
+        <div class="decoration">🎆</div>
+        <div class="decoration">⭐</div>
+        <div class="decoration">🌟</div>
+    </div>
+
+    <!-- 烟花容器 -->
+    <div id="fireworks-container"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 标题区 -->
+        <header class="header">
+            <div class="title-container">
+                <h1 class="main-title">🎊 2026年跨年祝福语生成器 🎊</h1>
+                <div class="subtitle">
+                    <span id="current-date"></span>
+                    <span class="year-2026">✨ 2026年即将到来 ✨</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 功能选择区 -->
+        <main class="main-content">
+            <div class="card-grid">
+                <!-- 倒计时功能 -->
+                <div class="card" id="countdown-card">
+                    <div class="card-icon">⏰</div>
+                    <h3 class="card-title">2026年倒计时</h3>
+                    <p class="card-description">激动人心的2026年倒计时，让我们一起迎接新年！</p >
+                    <div class="countdown-display" id="countdown-display">
+                        <div class="time-unit">
+                            <span class="time-number" id="days">00</span>
+                            <span class="time-label">天</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-number" id="hours">00</span>
+                            <span class="time-label">时</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-number" id="minutes">00</span>
+                            <span class="time-label">分</span>
+                        </div>
+                        <div class="time-unit">
+                            <span class="time-number" id="seconds">00</span>
+                            <span class="time-label">秒</span>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="startCountdown()">开始倒计时</button>
+                </div>
+
+                <!-- 祝福语展示 -->
+                <div class="card">
+                    <div class="card-icon">💌</div>
+                    <h3 class="card-title">跨年祝福语</h3>
+                    <p class="card-description">精选2026年新年祝福，温暖传递</p >
+                    <div class="blessing-preview" id="blessing-preview">
+                        <p>✨ 告别2025，拥抱2026！愿你新的一年心想事成，万事如意！</p >
+                    </div>
+                    <button class="btn" onclick="showBlessings()">查看祝福语</button>
+                </div>
+
+                <!-- 创意祝福 -->
+                <div class="card">
+                    <div class="card-icon">🌟</div>
+                    <h3 class="card-title">创意祝福</h3>
+                    <p class="card-description">独特有趣的祝福语，让你的祝福与众不同</p >
+                    <button class="btn" onclick="showCreativeBlessings()">查看创意祝福</button>
+                </div>
+
+                <!-- 个性化祝福生成 -->
+                <div class="card">
+                    <div class="card-icon">🎁</div>
+                    <h3 class="card-title">个性化祝福</h3>
+                    <p class="card-description">生成专属你的2026年祝福语</p >
+                    <div class="input-group">
+                        <input type="text" id="user-name" placeholder="请输入你的名字" class="input-field">
+                    </div>
+                    <button class="btn" onclick="generatePersonalBlessing()">生成祝福</button>
+                </div>
+
+                <!-- 新年决心 -->
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">新年决心</h3>
+                    <p class="card-description">制定你的2026年目标与计划</p >
+                    <button class="btn" onclick="showResolutions()">制定决心</button>
+                </div>
+
+                <!-- 烟花秀 -->
+                <div class="card">
+                    <div class="card-icon">🎆</div>
+                    <h3 class="card-title">新年烟花</h3>
+                    <p class="card-description">欣赏绚丽的2026年烟花秀</p >
+                    <button class="btn" onclick="startFireworks()">观看烟花</button>
+                </div>
+            </div>
+
+            <!-- 祝福语展示区 -->
+            <div class="blessings-container" id="blessings-container">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> 2026年跨年祝福语精选</h2>
+                    <button class="close-btn" onclick="hideBlessings()">×</button>
+                </div>
+                <div class="blessings-list" id="blessings-list">
+                    <!-- 祝福语将通过JS动态加载 -->
+                </div>
+            </div>
+
+            <!-- 个性化祝福结果 -->
+            <div class="result-container" id="result-container">
+                <div class="section-header">
+                    <h2><i class="fas fa-gift"></i> 你的专属2026祝福</h2>
+                    <button class="close-btn" onclick="hideResult()">×</button>
+                </div>
+                <div class="result-content" id="result-content">
+                    <!-- 结果内容将通过JS动态加载 -->
+                </div>
+            </div>
+
+            <!-- 新年决心结果 -->
+            <div class="resolution-container" id="resolution-container">
+                <div class="section-header">
+                    <h2><i class="fas fa-bullseye"></i> 2026年新年决心</h2>
+                    <button class="close-btn" onclick="hideResolution()">×</button>
+                </div>
+                <div class="resolution-content" id="resolution-content">
+                    <!-- 决心内容将通过JS动态加载 -->
+                </div>
+            </div>
+
+            <!-- 倒计时动画区 -->
+            <div class="countdown-animation-container" id="countdown-animation-container">
+                <div class="section-header">
+                    <h2><i class="fas fa-rocket"></i> 2026年倒计时</h2>
+                    <button class="close-btn" onclick="hideCountdownAnimation()">×</button>
+                </div>
+                <div class="countdown-animation" id="countdown-animation">
+                    <div class="countdown-number" id="countdown-number">10</div>
+                    <div class="countdown-text">准备迎接2026年！</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>✨ 2026年新年快乐 ✨</p >
+            <p>愿新的一年带给你健康、快乐与成功！</p >
+            <div class="social-icons">
+                <button class="icon-btn" onclick="shareOnWeibo()" title="分享到微博"><i class="fab fa-weibo"></i></button>
+                <button class="icon-btn" onclick="shareOnWeChat()" title="分享到微信"><i class="fab fa-weixin"></i></button>
+                <button class="icon-btn" onclick="copyLink()" title="复制链接"><i class="fas fa-link"></i></button>
+                <button class="icon-btn" onclick="resetApp()" title="重置"><i class="fas fa-redo"></i></button>
+            </div>
+            <p class="copyright">© 2025 2026跨年祝福生成器 | 祝您新年快乐！</p >
+        </footer>
+    </div>
+
+    <!-- 脚本引入 -->
+    <script src="2026.js"></script>
+    <script src="2026.js"></script>
+    <script src="2026.js"></script>
+</body>
+</html>
